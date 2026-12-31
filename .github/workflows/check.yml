@@ -41,7 +41,9 @@ jobs:
           # it came from.
           provenance: false
           push: ${{ env.PUBLISH == 'true' }}
-          tags: ${{ env.IMAGE }}:${{ github.sha }}
+          tags: |
+            ${{ env.IMAGE }}:${{ github.sha }}
+            ${{ env.IMAGE }}:main
           # Links the ghcr.io package to this repo.
           labels: org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
       - if: env.PUBLISH == 'true'
